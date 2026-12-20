@@ -8,14 +8,14 @@ const ERRORS = {
   bad_password: "Пароль: от 8 символов, не длиннее 72",
   mismatch: "Пароли не совпадают",
   taken: "Этот логин уже занят",
-  wrong: "Неверный логин или пароль",
+  wrong: "Неверный пароль",
   wrong_old: "Текущий пароль неверный",
   wait: "Слишком много попыток. Подожди 15 минут",
   signed_out: "Сессия закончилась, войди ещё раз",
   blocked: "Аккаунт заблокирован. Напиши нам в Telegram",
   not_admin: "Это доступно только админу",
   is_admin: "С аккаунтом админа так нельзя",
-  no_user: "Такого пользователя нет",
+  no_user: "Такого аккаунта нет в базе",
   bad_number: "Проверь числа: ключей от 1 до 100, дней от 1 до 3650",
   bad_key: "Такого ключа нет или он уже использован",
   no_keys: "Ключи пока не принимаются: сайт ещё не подключён к базе",
@@ -80,7 +80,7 @@ const local = {
   async signIn(name, password) {
     const id = name.toLowerCase();
     const user = Object.hasOwn(users(), id) ? users()[id] : null;
-    if (!user || await hashPassword(password, user.salt) !== user.hash) throw new AccountError("wrong");
+    if (!user || await hashPassword(password, user.salt) !== user.hash) throw new AccountError(user ? "wrong" : "no_user");
     store.set("user", id);
     editUser((u) => note(u, "sign_in"));
   },
