@@ -1,6 +1,7 @@
-// Прямая ссылка на HopeLoader.exe. Пусто — определится сама на GitHub Pages:
-// возьмётся файл из последнего релиза этого же репозитория. Иначе кнопки ведут в Telegram.
-const DOWNLOAD_URL = "";
+// Куда ведёт «Скачать». Сейчас лоадер не выложен, поэтому в Telegram.
+// Когда HopeLoader.exe будет в релизе репозитория на GitHub, оставь здесь пустую строку "":
+// ссылка на последний релиз подставится сама.
+const DOWNLOAD_URL = "https://t.me/HopeClientBest";
 const TELEGRAM = "https://t.me/HopeClientBest";
 
 const $ = (id) => document.getElementById(id);
