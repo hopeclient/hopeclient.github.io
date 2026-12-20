@@ -104,8 +104,8 @@ code { padding: 2px 7px; border-radius: 7px; background: rgb(255 255 255 / .08);
 
 /* ---------- Главная ---------- */
 
-.hero { display: grid; grid-template-columns: 1fr 440px; align-items: end; gap: 40px; min-height: 100vh; min-height: 100svh; padding: 110px var(--edge) clamp(50px, 9vh, 90px); }
-.hero h1 { margin-left: -.04em; font-size: clamp(110px, 12vw, 190px); font-weight: 800; line-height: 1; letter-spacing: -.055em; }
+.hero { display: grid; grid-template-columns: 1fr 420px; align-items: end; gap: 40px; min-height: 100vh; min-height: 100svh; padding: 110px var(--edge) clamp(50px, 9vh, 90px); }
+.hero h1 { margin-left: -.04em; font-size: clamp(84px, 8.6vw, 124px); font-weight: 800; line-height: 1; letter-spacing: -.055em; }
 .hero p { margin-bottom: 26px; font-size: 19px; color: #b4b4bb; }
 .hero > div { padding-bottom: 26px; }
 
@@ -273,7 +273,7 @@ summary { margin-top: 14px; color: var(--dim); font-size: 15px; cursor: pointer;
   .bar nav.open { display: flex; animation: page .3s var(--ease); }
   .bar nav a { padding: 13px 16px; font-size: 17px; }
   .hero { padding-bottom: 34px; }
-  .hero h1 { font-size: 30vw; }
+  .hero h1 { font-size: 17.5vw; }
   .hero > div { padding-bottom: 0; }
   .hero p { margin-bottom: 20px; }
   .hero .pill { flex: 1; padding-inline: 14px; }
