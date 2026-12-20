@@ -262,7 +262,7 @@ const tabs = {
       form.reset();
       output.textContent = "Пароль изменён";
     });
-    return [group("Логин", row(profile.name, `${profile.uid ? `UID ${profile.uid}, в` : "В"} Hope с ${date(profile.created, { year: "numeric" })}`)), group("Пароль", form)];
+    return [group("Логин", row(profile.name, `${profile.uid ? `UID ${profile.uid}, в` : "В"} HopeClient с ${date(profile.created, { year: "numeric" })}`)), group("Пароль", form)];
   },
 };
 
@@ -295,12 +295,12 @@ $("leave").addEventListener("click", async () => {
 // ---------- Страницы ----------
 
 const PAGES = {
-  "": ["home", "Hope: клиент для Minecraft 1.21.4"],
-  pricing: ["pricing", "Hope: тарифы"],
-  login: ["entry", "Hope: вход"],
-  register: ["entry", "Hope: регистрация"],
-  cabinet: ["cabinet", "Hope: кабинет"],
-  admin: ["admin", "Hope: админка"],
+  "": ["home", "HopeClient: клиент для Minecraft 1.21.4"],
+  pricing: ["pricing", "HopeClient: тарифы"],
+  login: ["entry", "HopeClient: вход"],
+  register: ["entry", "HopeClient: регистрация"],
+  cabinet: ["cabinet", "HopeClient: кабинет"],
+  admin: ["admin", "HopeClient: админка"],
 };
 
 function route() {
