@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hope: клиент для Minecraft 1.21.4</title>
+<meta name="description" content="Бесплатный клиент для Minecraft 1.21.4. Лоадер сам поставит игру, Fabric и мод.">
+<meta name="theme-color" content="#080808">
+<meta property="og:title" content="Hope: клиент для Minecraft 1.21.4">
+<meta property="og:description" content="Бесплатный клиент. Лоадер сам поставит игру, Fabric и мод.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://veks2607gg1ff-source.github.io/hope/assets/og.png">
+<link rel="icon" href="assets/icon.png">
+<link rel="stylesheet" href="style.css">
+<script defer src="js/cloud.js"></script>
+<script defer src="js/shaders.js"></script>
+<script defer src="js/shape.js"></script>
+<script defer src="js/scenes.js"></script>
+<script defer src="js/account.js"></script>
+<script defer src="js/admin.js"></script>
+<script defer src="js/app.js"></script>
+</head>
+<body>
+<svg hidden>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+  <symbol id="i-yes" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-no" viewBox="0 0 24 24"><path d="M6 12h12"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="2.8"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><path d="M5 11h14v9H5zM8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-tg" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M21.6 3.4 2.9 10.7c-1 .4-.9 1.8.1 2.1l4.6 1.4 1.8 5.6c.3.9 1.4 1.1 2 .4l2.5-2.6 4.7 3.5c.7.5 1.7.1 1.9-.8l3-15.4c.2-1-.9-1.9-1.9-1.5ZM9.8 14.9l-.5 3-1.2-4 9.6-6.6Z"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h9m5 0h2M4 17h2m5 0h9"/><circle cx="15.5" cy="7" r="2.5"/><circle cx="8.5" cy="17" r="2.5"/></symbol>
+  <symbol id="i-hud" viewBox="0 0 24 24"><path d="M3 5h18v14H3zM6.5 8.5h5M6.5 12h3M15 15.5h3"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/></symbol>
+</svg>
+
+<canvas id="wings" aria-hidden="true"></canvas>
+
+<header class="bar">
+  <a class="brand" href="#/"><img src="assets/logo.png" alt="" width="680" height="405">Hope</a>
+  <nav id="nav" aria-label="Основное меню">
+    <a href="#/">Главная</a>
+    <a href="#/pricing">Тарифы</a>
+    <a href="https://t.me/HopeClientBest" target="_blank" rel="noopener">Вопросы</a>
+    <a href="#/login" id="nav-account">Войти</a>
+  </nav>
+  <a class="pill" id="bar-button" href="#/register">Регистрация</a>
+  <button class="burger" id="burger" type="button" aria-label="Меню" aria-controls="nav" aria-expanded="false"><svg><use href="#i-menu"/></svg></button>
+</header>
+
+<!-- ==================== Главная ==================== -->
+<main data-view="home">
+  <section class="hero">
+    <h1>Hope</h1>
+    <div>
+      <p>Бесплатный клиент для&nbsp;Minecraft&nbsp;1.21.4. Делаем его сами.</p>
+      <div class="actions">
+        <a class="pill big" data-download href="https://t.me/HopeClientBest">Скачать <svg><use href="#i-down"/></svg></a>
+        <a class="pill big ghost" data-guest href="#/register">Создать аккаунт <svg><use href="#i-next"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="statement">
+    <p data-light>Не&nbsp;надо ставить Fabric и&nbsp;искать папку mods. Открыл лоадер, выбрал версию, нажал «Играть».</p>
+    <p data-light>Minecraft, Java и&nbsp;мод он поставит сам, а&nbsp;твою .minecraft не&nbsp;тронет.</p>
+  </section>
+
+  <figure class="shot rise">
+    <img src="assets/loader.webp" width="1920" height="1200" loading="lazy" alt="Лоадер Hope с кнопкой «Играть»">
+  </figure>
+
+  <section class="block">
+    <h2 class="rise">Что есть</h2>
+    <div class="tiles">
+      <div class="tile sky rise">
+        <canvas id="sky-view" tabindex="0" role="img" aria-label="Живое небо из клиента. Стрелки поворачивают взгляд."></canvas>
+        <div class="modes" role="group" aria-label="Вид неба">
+          <button type="button" data-sky="night" aria-pressed="true">Ночь</button>
+          <button type="button" data-sky="morning" aria-pressed="false">Утро</button>
+          <button type="button" data-sky="aqua" aria-pressed="false">Aqua</button>
+        </div>
+        <div class="tile-text">
+          <h3>Atmosphere</h3>
+          <p>Меняет небо, свет и&nbsp;туман. Шейдеры те же, что в&nbsp;игре: потяни, чтобы осмотреться.</p>
+        </div>
+      </div>
+      <div class="tile list rise">
+        <h3>Визуалы</h3>
+        <ul>
+          <li>ESP</li><li>Chams</li><li>Hand Glow</li><li>China Hat</li><li>Target ESP</li>
+          <li>Motion Blur</li><li>Bloom</li><li>Jump Circle</li><li>Arrows</li><li>Pets</li>
+        </ul>
+      </div>
+      <div class="tile rise">
+        <svg class="icon"><use href="#i-sliders"/></svg>
+        <h3>Меню</h3>
+        <p>Поиск по&nbsp;функциям и&nbsp;понятные настройки.</p>
+      </div>
+      <div class="tile rise">
+        <svg class="icon"><use href="#i-hud"/></svg>
+        <h3>HUD</h3>
+        <p>Зелья, бинды, кулдауны и&nbsp;цель. Каждый блок можно перетащить.</p>
+      </div>
+      <div class="tile rise">
+        <svg class="icon"><use href="#i-file"/></svg>
+        <h3>Конфиги</h3>
+        <p>Сохраняй настройки и&nbsp;переключай их одной командой.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2 class="rise">Установка</h2>
+    <ol class="tiles setup">
+      <li class="tile rise"><h3>Скачай лоадер</h3><p>Один файл, 91&nbsp;МБ. Windows 10 или&nbsp;11.</p></li>
+      <li class="tile rise"><h3>Войди</h3><p>Ник из&nbsp;лоадера станет ником в&nbsp;игре.</p></li>
+      <li class="tile rise"><h3>Нажми «Играть»</h3><p>Меню открывается на&nbsp;правый Shift.</p></li>
+    </ol>
+  </section>
+
+  <section class="finish" id="finish">
+    <h2>Have a&nbsp;nice&nbsp;day</h2>
+    <div class="actions">
+      <a class="pill big" data-download href="https://t.me/HopeClientBest">Скачать <svg><use href="#i-down"/></svg></a>
+      <a class="pill big ghost" href="https://t.me/HopeClientBest" target="_blank" rel="noopener">Написать нам</a>
+    </div>
+  </section>
+</main>
+
+<!-- ==================== Тарифы ==================== -->
+<main class="page" data-view="pricing" hidden>
+  <h1>Тарифы</h1>
+  <p class="sub">Основная версия бесплатная. В&nbsp;бете новые функции появляются раньше.</p>
+  <div class="plans">
+    <section class="plan">
+      <h2>Free</h2>
+      <p class="price"><b>0&nbsp;₽</b> навсегда</p>
+      <p class="small">Без подписки и&nbsp;без карты</p>
+      <ul>
+        <li><svg><use href="#i-yes"/></svg>Все основные модули</li>
+        <li><svg><use href="#i-yes"/></svg>Конфиги и&nbsp;меню</li>
+        <li><svg><use href="#i-yes"/></svg>Обычные обновления</li>
+        <li class="off"><svg><use href="#i-no"/></svg>Бета-функции</li>
+        <li class="off"><svg><use href="#i-no"/></svg>Ответ в&nbsp;первую очередь</li>
+      </ul>
+      <a class="pill big ghost" data-download href="https://t.me/HopeClientBest">Скачать <svg><use href="#i-down"/></svg></a>
+    </section>
+    <section class="plan best">
+      <h2>Beta <span class="tag">90 дней</span></h2>
+      <p class="price"><b>400&nbsp;₽</b> / 90 дней</p>
+      <p class="small">или 200 грн, примерно 133&nbsp;₽ в&nbsp;месяц</p>
+      <ul>
+        <li><svg><use href="#i-yes"/></svg>Всё, что есть в&nbsp;Free</li>
+        <li><svg><use href="#i-yes"/></svg>Новые функции до&nbsp;релиза</li>
+        <li><svg><use href="#i-yes"/></svg>Голос в&nbsp;том, что делаем дальше</li>
+        <li><svg><use href="#i-yes"/></svg>Отвечаем в&nbsp;первую очередь</li>
+        <li><svg><use href="#i-yes"/></svg>Роль тестера в&nbsp;сообществе</li>
+      </ul>
+      <a class="pill big" href="https://t.me/berberbaraha" target="_blank" rel="noopener"><svg><use href="#i-tg"/></svg> Купить в Telegram</a>
+    </section>
+  </div>
+  <section class="how">
+    <h2>Как купить</h2>
+    <ol>
+      <li>Напиши в&nbsp;Telegram <a href="https://t.me/berberbaraha" target="_blank" rel="noopener">@berberbaraha</a>, что хочешь бету.</li>
+      <li>Оплати 400&nbsp;₽ или 200&nbsp;грн удобным способом.</li>
+      <li>Получи ключ и&nbsp;активируй его в&nbsp;<a href="#/cabinet/plan">кабинете</a>.</li>
+    </ol>
+  </section>
+</main>
+
+<!-- ==================== Вход и регистрация ==================== -->
+<main class="page" data-view="entry" hidden>
+  <section class="entry">
+    <div class="switch">
+      <a href="#/login" data-mode="login">Вход</a>
+      <a href="#/register" data-mode="register">Регистрация</a>
+    </div>
+    <h1 id="entry-title"></h1>
+    <p class="small" id="entry-about"></p>
+    <form id="entry-form" novalidate>
+      <label>Логин<input name="name" autocomplete="username" maxlength="16" spellcheck="false" autocapitalize="off"></label>
+      <label class="secret">Пароль<input name="password" type="password" maxlength="72"><button type="button" aria-label="Показать пароль" aria-pressed="false"><svg><use href="#i-eye"/></svg></button></label>
+      <div class="strength" data-only="register" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <label data-only="register">Повтори пароль<input name="again" type="password" autocomplete="new-password" maxlength="72"></label>
+      <p class="error" role="alert"></p>
+      <button class="pill big" type="submit"><span></span> <svg><use href="#i-next"/></svg></button>
+    </form>
+    <p class="small" data-only="login">Нет аккаунта? <a href="#/register">Зарегистрируйся</a></p>
+    <p class="small" data-only="register">Уже есть аккаунт? <a href="#/login">Войти</a></p>
+    <p class="small" id="entry-local" hidden>Пока аккаунт сохраняется только в&nbsp;этом браузере.</p>
+  </section>
+</main>
+
+<!-- ==================== Кабинет ==================== -->
+<main class="page cabinet" data-view="cabinet" hidden>
+  <section class="me">
+    <span class="face" id="me-face" aria-hidden="true"></span>
+    <div>
+      <h1><span id="me-name"></span> <span class="badge" id="me-admin" hidden>Admin</span></h1>
+      <p class="small" id="me-about"></p>
+    </div>
+    <a class="pill ghost" id="to-admin" href="#/admin" hidden>Админка</a>
+    <button class="pill ghost" id="leave" type="button">Выйти</button>
+  </section>
+  <nav class="tabs" aria-label="Разделы кабинета">
+    <a href="#/cabinet">Обзор</a>
+    <a href="#/cabinet/plan">Подписка</a>
+    <a href="#/cabinet/files">Загрузки</a>
+    <a href="#/cabinet/account">Аккаунт</a>
+  </nav>
+  <div id="cabinet-body"></div>
+</main>
+
+<!-- ==================== Админка ==================== -->
+<main class="page cabinet" data-view="admin" hidden>
+  <section class="me"><div><h1>Админка</h1></div><a class="pill ghost" href="#/cabinet">В кабинет</a></section>
+  <nav class="tabs" aria-label="Разделы админки">
+    <a href="#/admin">Статистика</a>
+    <a href="#/admin/users">Пользователи</a>
+    <a href="#/admin/keys">Ключи</a>
+  </nav>
+  <div id="admin-body"></div>
+</main>
+
+<footer>
+  <p>Не связано с Mojang и Microsoft.</p>
+  <a href="https://t.me/HopeClientBest" target="_blank" rel="noopener">Telegram</a>
+</footer>
+
+<noscript><p class="noscript">Для сайта нужен JavaScript.</p></noscript>
+</body>
+</html>
