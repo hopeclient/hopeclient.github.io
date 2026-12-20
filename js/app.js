@@ -1,8 +1,5 @@
-// Куда ведёт «Скачать». Сейчас лоадер не выложен, поэтому в Telegram.
-// Когда HopeLoader.exe будет в релизе репозитория на GitHub, оставь здесь пустую строку "":
-// ссылка на последний релиз подставится сама.
-const DOWNLOAD_URL = "https://t.me/HopeClientBest";
-const TELEGRAM = "https://t.me/HopeClientBest";
+// Куда ведёт «Скачать»: лоадер из последнего релиза на GitHub.
+const DOWNLOAD_URL = "https://github.com/hopeclient/hopeclient.github.io/releases/latest/download/HopeLoader.exe";
 
 const $ = (id) => document.getElementById(id);
 const all = (selector, root = document) => [...root.querySelectorAll(selector)];
@@ -48,20 +45,7 @@ document.documentElement.classList.add("js");
 
 // ---------- Скачивание ----------
 
-const download = (() => {
-  if (DOWNLOAD_URL) return DOWNLOAD_URL;
-  const host = location.hostname;
-  if (!host.endsWith(".github.io")) return TELEGRAM;
-  const owner = host.slice(0, -".github.io".length);
-  const first = location.pathname.split("/")[1];
-  const repo = first && !first.endsWith(".html") ? first : host;
-  return `https://github.com/${owner}/${repo}/releases/latest/download/HopeLoader.exe`;
-})();
-const linkDownload = (a) => {
-  a.href = download;
-  if (download === TELEGRAM) Object.assign(a, { target: "_blank", rel: "noopener" });
-  return a;
-};
+const linkDownload = (a) => Object.assign(a, { href: DOWNLOAD_URL });
 all("[data-download]").forEach(linkDownload);
 
 // ---------- Фон ----------
@@ -207,7 +191,7 @@ const planRow = ({ beta }) => row(
   make("a", { className: beta ? "pill ghost" : "pill", href: "#/cabinet/plan", textContent: beta ? "Продлить" : "Активировать бету" }),
 );
 
-const loaderRow = () => row("Hope Loader", "Windows 10 и 11, 91 МБ. Сам поставит игру и мод",
+const loaderRow = () => row("Hope Loader", "Windows 10 и 11, 38 МБ. Сам поставит игру и мод",
   linkDownload(make("a", { className: "pill" }, icon("down"), " Скачать")));
 
 const eventList = ({ events }) => make("ul", { className: "events" }, ...events.slice(0, 8).map((e) =>
