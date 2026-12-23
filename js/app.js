@@ -48,6 +48,37 @@ document.documentElement.classList.add("js");
 const linkDownload = (a) => Object.assign(a, { href: DOWNLOAD_URL });
 all("[data-download]").forEach(linkDownload);
 
+// Сборка для Friend лежит на сайте зашифрованной, кусками. Ключ база отдаёт только этой роли,
+// поэтому файл собирается и открывается здесь, в браузере.
+async function downloadFriend(progress) {
+  const { file, parts, size, name, key } = await account.friendFile();
+  const sealed = new Uint8Array(size);
+  let at = 0;
+  for (let i = 0; i < parts; i++) {
+    let response;
+    try { response = await fetch(`files/${file}.${i}`); } catch { throw new AccountError("network"); }
+    if (!response.ok) throw new AccountError("no_file");
+    const reader = response.body.getReader();
+    for (;;) {
+      const { done, value } = await reader.read().catch(() => { throw new AccountError("network"); });
+      if (done) break;
+      if (at + value.length > size) throw new AccountError("bad_file");
+      sealed.set(value, at);
+      at += value.length;
+      progress(at / size);
+    }
+  }
+  const bytes = Uint8Array.from(key.match(/../g), (b) => parseInt(b, 16));
+  const aes = await crypto.subtle.importKey("raw", bytes, "AES-GCM", false, ["decrypt"]);
+  let plain;
+  try {
+    plain = await crypto.subtle.decrypt({ name: "AES-GCM", iv: sealed.subarray(0, 12) }, aes, sealed.subarray(12, at));
+  } catch { throw new AccountError("bad_file"); }
+  const url = URL.createObjectURL(new Blob([plain], { type: "application/octet-stream" }));
+  make("a", { href: url, download: name }).click();
+  setTimeout(() => URL.revokeObjectURL(url), 60_000);
+}
+
 // ---------- Фон ----------
 
 // Без WebGL2 сайт остаётся рабочим, просто без живого фона.
@@ -173,7 +204,8 @@ entry.addEventListener("submit", async (e) => {
 
 // ---------- Кабинет ----------
 
-const EVENTS = { register: "Аккаунт создан", sign_in: "Вход в кабинет", password: "Пароль изменён", beta: "Бета активирована", admin: "Изменения от администратора" };
+const EVENTS = { register: "Аккаунт создан", sign_in: "Вход в кабинет", password: "Пароль изменён", beta: "Бета активирована", admin: "Изменения от администратора", hwid: "Аккаунт привязан к компьютеру", hwid_denied: "Попытка входа с другого компьютера", friend: "Выдана роль Friend", no_friend: "Роль Friend снята" };
+const ROLES = { admin: "Admin", friend: "Friend" };
 const body = $("cabinet-body");
 
 const group = (title, ...children) => make("section", { className: "group" }, make("h2", { textContent: title }), ...children);
@@ -194,6 +226,19 @@ const planRow = ({ beta }) => row(
 const loaderRow = () => row("Hope Loader", "Windows 10 и 11, 38 МБ. Сам поставит игру и мод",
   linkDownload(make("a", { className: "pill" }, icon("down"), " Скачать")));
 
+function friendRow() {
+  const output = error();
+  const label = make("span", { textContent: "Скачать" });
+  const get = make("button", { type: "button", className: "pill" }, icon("down"), " ", label);
+  get.addEventListener("click", async () => {
+    await attempt(get, output, () => downloadFriend((part) => (label.textContent = `${Math.floor(part * 100)}%`)));
+    label.textContent = "Скачать";
+  });
+  return [row("Hope Loader Friend", "Отдельная сборка для роли Friend. Windows 10 и 11", get), output];
+}
+
+const downloads = ({ role }) => group("Загрузки", loaderRow(), ...(role === "friend" ? friendRow() : []));
+
 const eventList = ({ events }) => make("ul", { className: "events" }, ...events.slice(0, 8).map((e) =>
   make("li", {}, make("span", { textContent: EVENTS[e.kind] ?? e.kind }),
     make("time", { dateTime: e.at, textContent: new Date(e.at).toLocaleString("ru", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) }))));
@@ -208,7 +253,7 @@ const field = (label, props) => make("label", {}, label, make("input", props));
 const tabs = {
   "": (profile) => [
     group("Подписка", planRow(profile)),
-    group("Загрузки", loaderRow()),
+    downloads(profile),
     group("Активность", eventList(profile)),
   ],
 
@@ -229,7 +274,7 @@ const tabs = {
     ];
   },
 
-  files: () => [group("Загрузки", loaderRow())],
+  files: (profile) => [downloads(profile)],
 
   account(profile) {
     const output = error();
@@ -265,7 +310,9 @@ async function showCabinet(tab) {
   }
   $("me-face").textContent = profile.name[0].toUpperCase();
   $("me-name").textContent = profile.name;
-  $("me-admin").hidden = $("to-admin").hidden = profile.role !== "admin";
+  $("me-role").textContent = ROLES[profile.role] ?? "";
+  $("me-role").hidden = !ROLES[profile.role];
+  $("to-admin").hidden = profile.role !== "admin";
   $("me-about").textContent = `${profile.uid ? `UID ${profile.uid} · ` : ""}${profile.beta ? "Beta" : "Free"} · с ${date(profile.created, { year: "numeric" })}`;
   body.replaceChildren(...(tabs[tab] ?? tabs[""])(profile));
 }

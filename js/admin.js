@@ -70,24 +70,29 @@ function userRow(user) {
   const about = [`UID ${user.uid}`, `с ${shortDate(user.created)}`];
   if (user.seen) about.push(`был ${shortDate(user.seen)}`);
   if (user.beta) about.push(`бета до ${shortDate(user.beta)}`);
+  about.push(user.hwid_at ? `привязан к ПК с ${shortDate(user.hwid_at)}` : "не привязан к ПК");
   const title = [user.name];
-  if (user.role === "admin") title.push(make("span", { className: "badge", textContent: "Admin" }));
+  if (ROLES[user.role]) title.push(make("span", { className: "badge", textContent: ROLES[user.role] }));
   if (user.blocked) title.push(make("span", { className: "badge", textContent: "Заблокирован" }));
 
   // Меняет пользователя и перерисовывает строку.
-  const edit = (el, action, value) => attempt(el, output, async () => {
-    await account.editUser(user.uid, action, value);
+  const change = (el, action) => attempt(el, output, async () => {
+    await action();
     const fresh = (await account.users(String(user.uid), 0)).users.find((u) => u.uid === user.uid);
     const next = userRow(fresh);
     line.replaceWith(next);
     next.querySelector("[aria-expanded]").click();
   });
+  const edit = (el, action, value) => change(el, () => account.editUser(user.uid, action, value));
+  const setFriend = (el, on) => change(el, () => account.setFriend(user.uid, on));
 
   const give = button("Выдать бету", "pill", () => edit(give, "beta", Number(days.value)));
   const actions = [make("label", {}, "Дней", days), give];
   if (user.beta) actions.push(sureButton("Забрать бету", (el) => edit(el, "no_beta")));
+  if (user.hwid_at) actions.push(sureButton("Сбросить HWID", (el) => edit(el, "hwid")));
   if (user.role !== "admin") {
     actions.push(
+      user.role === "friend" ? sureButton("Забрать Friend", (el) => setFriend(el, false)) : sureButton("Выдать Friend", (el) => setFriend(el, true)),
       sureButton("Сбросить пароль", (el) => attempt(el, output, async () => {
         const { password } = await account.editUser(user.uid, "password");
         output.replaceChildren(`Новый пароль для ${user.name}: `, make("code", { textContent: password }), " Он показывается один раз.");
