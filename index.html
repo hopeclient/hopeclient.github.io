@@ -199,10 +199,17 @@
       <label class="secret">Пароль<input name="password" type="password" maxlength="72"><button type="button" aria-label="Показать пароль" aria-pressed="false"><svg><use href="#i-eye"/></svg></button></label>
       <div class="strength" data-only="register" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
       <label data-only="register">Повтори пароль<input name="again" type="password" autocomplete="new-password" maxlength="72"></label>
+      <label data-only="register">Почта <small>(для сброса пароля)</small><input name="email" type="email" autocomplete="email" maxlength="254" spellcheck="false" autocapitalize="off"></label>
       <p class="error" role="alert"></p>
       <button class="pill big" type="submit"><span></span> <svg><use href="#i-next"/></svg></button>
     </form>
     <p class="small" data-only="login">Нет аккаунта? <a href="#/register">Зарегистрируйся</a></p>
+    <p class="small" data-only="login"><a id="forgot-link" href="javascript:void 0">Забыл пароль?</a></p>
+    <form id="reset-form" novalidate hidden>
+      <label>Почта от аккаунта<input name="email" type="email" autocomplete="email" maxlength="254" spellcheck="false" autocapitalize="off"></label>
+      <p class="error" role="alert"></p>
+      <button class="pill big" type="submit"><span>Выслать новый пароль</span> <svg><use href="#i-next"/></svg></button>
+    </form>
     <p class="small" data-only="register">Уже есть аккаунт? <a href="#/login">Войти</a></p>
     <p class="small" id="entry-local" hidden>Пока аккаунт сохраняется только в&nbsp;этом браузере.</p>
   </section>
